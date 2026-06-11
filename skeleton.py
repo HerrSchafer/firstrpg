@@ -8,9 +8,11 @@ class Skeleton(Character):
 
     def __init__(self, x, y, radius=SKELETON_RADIUS, level=1):
         super().__init__(x, y, radius, level)
-        self.health = 9 + (2 * level)
+        self.max_health = 9 + (2 * level)
+        self.current_health = self.max_health
         self.combat = False
         self.attack_delay = 0.0
+        self.name = "Skeleton"
 
     def draw(self, screen):
         pygame.draw.circle(screen, "white", self.position, self.radius, LINE_WIDTH)
@@ -20,6 +22,9 @@ class Skeleton(Character):
             self.attack(dt)
 
     def take_damage(self, damage):
-        self.health -= damage
+        self.current_health -= damage
         self.combat = True
-        print(f"{type(self).__name__} health: {self.health}")
+        print(f"{type(self).__name__} health: {self.current_health}")
+
+    def award_experience(self):
+        return 20

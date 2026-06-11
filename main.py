@@ -4,6 +4,8 @@ from logger import log_state
 from player import Player
 from skeleton import Skeleton
 from randomspawner import RandomSpawner
+from statpanel import StatPanel
+import sys
 
 
 def main():
@@ -14,6 +16,7 @@ def main():
     dt = 0
     #Create the window
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    my_font = pygame.font.SysFont("Magneto", 30) #create text font and size
 
     #Groups
     updatable = pygame.sprite.Group()
@@ -32,8 +35,11 @@ def main():
     Skeleton.containers = (updatable, drawable, skeletons)
     
     #Instatiate Player
-    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 1)
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, 1, 0)
     player.targets = skeletons
+
+    player_panel = StatPanel(10, 10, 220, 110, player)
+    target_panel = StatPanel(10, 130, 220, 110)
     #Set game loop
     while True:
 
@@ -50,20 +56,26 @@ def main():
         screen.fill("black")
         updatable.update(dt)
         skelespawner.update(dt)
+        
 
         for skeleton in skeletons:
             skeleton.targets = [player]
-            if skeleton.health <=0:
+            if skeleton.current_health <=0:
                 print("skeleton killed")
+                player.get_experience(skeleton.award_experience())
                 skeleton.kill()
 
-        if player.health <=0:
+        if player.current_health <=0:
                 print("You died")
-                sys.exit                        
+                sys.exit()                      
 
         #3. Refresh the display
         for object in drawable:
             object.draw(screen)
+            
+        player_panel.draw(screen)
+        target_panel.draw(screen)
+
         pygame.display.flip()
         dt = clock.tick(60)/1000
 

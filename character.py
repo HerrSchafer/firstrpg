@@ -28,8 +28,8 @@ class Character(pygame.sprite.Sprite):
         return self.radius + WEAPON_LENGTH + other.radius >= self.position.distance_to(other.position)
 
     def take_damage(self, damage):
-        self.health -= damage
-        print(f"{type(self).__name__} health: {self.health}")
+        self.current_health -= damage
+        print(f"{type(self).__name__} health: {self.current_health}")
 
     def calculate_damage(self):
         self.damage = self.level + 2
@@ -44,3 +44,14 @@ class Character(pygame.sprite.Sprite):
                     self.attack_delay = MELEE_ATTACK_COOLDOWN
                     damage = self.calculate_damage()
                     target.take_damage(damage)
+    
+    def stat_box(self):
+        pass
+        #Create a physical box
+        #Inside this box will have:
+            #Name
+            #Max Health
+            #Current Health
+            #If things like Mana are implemented, they'll be shown here
+        #This is to be used in the main to show on the screen, so i dont' need to use the terminal
+        #Would be used so that if you click on someone it pulls this to a spot.
